@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design & Backend Engineering - Complete Senior Engineer Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1a1a2e;
+            background: #f5f7fa;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            padding: 3rem 2.5rem;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0.5in;
+                max-width: 100%;
+            }
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            pre, table, p, .senior-tip {
+                page-break-inside: avoid;
+            }
+            a {
+                text-decoration: none;
+                color: black;
+            }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            border-bottom: 4px solid #0f3460;
+            padding-bottom: 0.75rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: #0f3460;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
+            border-left: 5px solid #e94560;
+            color: #16213e;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a2e;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0 1.5rem 0;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #0f3460;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fc;
+        }
+
+        code {
+            background: #f0f2f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #e94560;
+        }
+
+        pre {
+            background: #1e1e2f;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+        }
+
+        .senior-tip {
+            background: #eef2fa;
+            border-left: 4px solid #e94560;
+            padding: 0.75rem 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-style: normal;
+        }
+
+        .senior-tip strong {
+            color: #e94560;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #ccc, transparent);
+        }
+
+        .toc {
+            background: #f8f9fc;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid #e0e4e8;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+        }
+
+        .toc ul {
+            columns: 2;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            margin: 0.25rem 0;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: #0f3460;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            font-size: 0.75rem;
+            color: #777;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>🧠 System Design & Backend Engineering<br>Senior Engineer Complete Guide</h1>
+    <p style="color: #555; margin-bottom: 2rem;">Comprehensive reference — HTTP, databases, distributed systems, security, and real-world trade-offs. All 40 topics covered.</p>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+        <h3>📑 Table of Contents</h3>
+        <ul>
+            <li><a href="#sec1">1. HTTP vs HTTPS</a></li>
+            <li><a href="#sec2">2. TCP vs UDP</a></li>
+            <li><a href="#sec3">3. DNS Resolution Flow</a></li>
+            <li><a href="#sec4">4. What Happens When You Type a URL</a></li>
+            <li><a href="#sec5">5. REST vs GraphQL</a></li>
+            <li><a href="#sec6">6. Idempotency in APIs</a></li>
+            <li><a href="#sec7">7. Rate Limiting Strategies</a></li>
+            <li><a href="#sec8">8. Authentication vs Authorization</a></li>
+            <li><a href="#sec9">9. JWT vs Sessions</a></li>
+            <li><a href="#sec10">10. Cookies vs Tokens</a></li>
+            <li><a href="#sec11">11. Caching (Redis, CDN, Invalidation)</a></li>
+            <li><a href="#sec12">12. Database Indexing</a></li>
+            <li><a href="#sec13">13. SQL vs NoSQL Trade-offs</a></li>
+            <li><a href="#sec14">14. ACID vs BASE</a></li>
+            <li><a href="#sec15">15. Normalization vs Denormalization</a></li>
+            <li><a href="#sec16">16. Connection Pooling</a></li>
+            <li><a href="#sec17">17. N+1 Query Problem</a></li>
+            <li><a href="#sec18">18. Pagination (Offset vs Cursor)</a></li>
+            <li><a href="#sec19">19. Load Balancing (L4 vs L7)</a></li>
+            <li><a href="#sec20">20. Horizontal vs Vertical Scaling</a></li>
+            <li><a href="#sec21">21. CAP Theorem</a></li>
+            <li><a href="#sec22">22. Event-Driven Architecture</a></li>
+            <li><a href="#sec23">23. Message Queues (Kafka vs RabbitMQ)</a></li>
+            <li><a href="#sec24">24. Async vs Sync Processing</a></li>
+            <li><a href="#sec25">25. WebSockets vs HTTP</a></li>
+            <li><a href="#sec26">26. API Versioning Strategies</a></li>
+            <li><a href="#sec27">27. Retries, Backoff & Circuit Breakers</a></li>
+            <li><a href="#sec28">28. Distributed Systems Basics</a></li>
+            <li><a href="#sec29">29. Consistency Models</a></li>
+            <li><a href="#sec30">30. Database Transactions</a></li>
+            <li><a href="#sec31">31. Sharding & Partitioning</a></li>
+            <li><a href="#sec32">32. Cold Start Problem</a></li>
+            <li><a href="#sec33">33. Observability (Logs, Metrics, Tracing)</a></li>
+            <li><a href="#sec34">34. Monitoring vs Alerting</a></li>
+            <li><a href="#sec35">35. Docker Basics</a></li>
+            <li><a href="#sec36">36. CI/CD Pipelines</a></li>
+            <li><a href="#sec37">37. Graceful Shutdown</a></li>
+            <li><a href="#sec38">38. Timeouts & Retries</a></li>
+            <li><a href="#sec39">39. Security Basics (XSS, CSRF, SQL Injection)</a></li>
+            <li><a href="#sec40">40. API Gateway Role</a></li>
+        </ul>
+    </div>
+
+    <!-- ================================ -->
+    <!-- SEC 1 - 27 COMPACT BUT COMPLETE -->
+    <!-- ================================ -->
+
+    <h2 id="sec1">1. HTTP vs HTTPS</h2>
+    <table>
+        <tr><th>Feature</th><th>HTTP</th><th>HTTPS</th></tr>
+        <tr><td>Security</td><td>Plaintext</td><td>Encrypted (TLS/SSL)</td></tr>
+        <tr><td>Port</td><td>80</td><td>443</td></tr>
+        <tr><td>Performance</td><td>Faster (no handshake)</td><td>Slight overhead, mitigated by HTTP/2 & TLS 1.3</td></tr>
+        <tr><td>Use case</td><td>Legacy, internal only</td><td>All public web traffic (mandatory today)</td></tr>
+    </table>
+    <div class="senior-tip"><strong>Senior take:</strong> TLS 1.3 reduces handshake latency. Even internal services should use HTTPS to avoid MITM.</div>
+
+    <h2 id="sec2">2. TCP vs UDP</h2>
+    <table>
+        <tr><th>Feature</th><th>TCP</th><th>UDP</th></tr>
+        <tr><td>Connection</td><td>Stateful (3-way handshake)</td><td>Connectionless</td></tr>
+        <tr><td>Reliability</td><td>Guaranteed order, retransmission</td><td>No guarantees</td></tr>
+        <tr><td>Flow control</td><td>Yes (sliding window)</td><td>None</td></tr>
+        <tr><td>Use cases</td><td>HTTP, SSH, DB</td><td>DNS, VoIP, gaming, video streaming</td></tr>
+    </table>
+    <div class="senior-tip"><strong>Senior take:</strong> UDP when dropping packets is cheaper than retransmission (real-time). TCP for data integrity.</div>
+
+    <h2 id="sec3">3. DNS Resolution Flow</h2>
+    <ol style="margin-left: 1.5rem; margin-bottom: 1rem;">
+        <li><strong>Browser cache</strong> – checks local DNS cache.</li>
+        <li><strong>OS cache</strong> – hosts file, then OS-level cache.</li>
+        <li><strong>Router cache</strong> – many routers cache DNS.</li>
+        <li><strong>ISP recursive resolver</strong> – queries root → TLD (.com) → Authoritative NS.</li>
+        <li><strong>Response</strong> – returns IP to browser.</li>
+    </ol>
+    <div class="senior-tip"><strong>Senior take:</strong> Multiple caching layers. TTL balancing critical — low TTL for failover, high TTL for performance.</div>
+
+    <h2 id="sec4">4. What Happens When You Type a URL</h2>
+    <ol style="margin-left: 1.5rem;">
+        <li>URL parsing (protocol, domain, path, params)</li>
+        <li>DNS lookup → IP</li>
+        <li>TCP/TLS handshake (3-way + TLS for HTTPS)</li>
+        <li>HTTP request sent to server</li>
+        <li>Server processing (routing, business logic, DB)</li>
+        <li>Response (HTML, JSON, etc.)</li>
+        <li>Browser rendering & sub-resource fetching</li>
+    </ol>
+    <div class="senior-tip"><strong>Senior take:</strong> Modern browsers open 6–8 parallel connections per domain. Use preconnect, prefetch, HSTS.</div>
+
+    <h2 id="sec5">5. REST vs GraphQL</h2>
+    <table>
+        <tr><th>Aspect</th><th>REST</th><th>GraphQL</th></tr>
+        <tr><td>Data fetching</td><td>Multiple endpoints, over/under fetching</td><td>Single endpoint, exact requested data</td></tr>
+        <tr><td>Versioning</td><td>URL or header</td><td>Schema evolution, deprecation</td></tr>
+        <tr><td>Caching</td><td>HTTP native (GET)</td><td>Client-level (Apollo, Relay)</td></tr>
+        <tr><td>Complexity</td><td>Low to moderate</td><td>Higher (N+1 resolver problem)</td></tr>
+    </table>
+    <div class="senior-tip"><strong>Senior take:</strong> REST for simple APIs. GraphQL for complex UIs, mobile payload reduction. Use persisted queries + cost analysis.</div>
+
+    <h2 id="sec6">6. Idempotency in APIs</h2>
+    <p><strong>Definition:</strong> Calling an operation once or multiple times produces the same side effect.</p>
+    <ul><li><strong>Safe (always idempotent):</strong> GET, HEAD, OPTIONS</li><li><strong>Idempotent:</strong> PUT, DELETE</li><li><strong>Non-idempotent:</strong> POST, PATCH (by default)</li></ul>
+    <div class="senior-tip"><strong>Senior take:</strong> Use <code>Idempotency-Key: UUID</code> header stored in Redis with TTL (e.g., 24h). Required for payments, orders, etc.</div>
+
+    <h2 id="sec7">7. Rate Limiting Strategies</h2>
+    <table>
+        <tr><th>Strategy</th><th>How it works</th><th>Use case</th></tr>
+        <tr><td>Fixed window</td><td>Count per time bucket</td><td>Simple, but boundary bursts</td></tr>
+        <tr><td>Sliding window</td><td>Rolling time window</td><td>Strict fairness</td></tr>
+        <tr><td>Token bucket</td><td>Tokens refilled at rate r, bucket size b</td><td>Smooth bursts (most popular)</td></tr>
+        <tr><td>Leaky bucket</td><td>Constant outflow with queue</td><td>Enforce steady rate</td></tr>
+    </table>
+    <div class="senior-tip"><strong>Senior take:</strong> Token bucket for APIs. Sliding window for strict fairness. Return <code>Retry-After</code> header on 429.</div>
+
+    <h2 id="sec8">8. Authentication vs Authorization</h2>
+    <table>
+        <tr><th>Concept</th><th>Question answered</th><th>Mechanisms</th></tr>
+        <tr><td>Authentication</td><td>Who are you?</td><td>Password, MFA, OAuth, biometrics</td></tr>
+        <tr><td>Authorization</td><td>What can you do?</td><td>RBAC, ABAC, ACLs, policies</td></tr>
+    </table>
+    <div class="senior-tip"><strong>Senior take:</strong> Never trust the client. Enforce authorization server-side. Use OAuth2/OIDC for delegation.</div>
+
+    <h2 id="sec9">9. JWT vs Sessions</h2>
+    <table>
+        <tr><th>Aspect</th><th>JWT (Stateless)</th><th>Sessions (Stateful)</th></tr>
+        <tr><td>Storage</td><td>Client-side (localStorage/cookie)</td><td>Server (Redis, DB)</td></tr>
+        <tr><td>Scalability</td><td>No shared session store</td><td>Requires distributed cache</td></tr>
+        <tr><td>Invalidation</td><td>Hard (short TTL + blacklist)</td><td>Easy (session delete)</td></tr>
+        <tr><td>Size</td><td>Can be large</td><td>Tiny (session ID only)</td></tr>
+    </table>
+    <div class="senior-tip"><strong>Senior take:</strong> JWT + short TTL (15min) + refresh token for APIs. Sessions for web apps with frequent invalidation.</div>
+
+    <h2 id="sec10">10. Cookies vs Tokens</h2>
+    <table>
+        <tr><th>Feature</th><th>Cookies</th><th>Bearer Tokens</th></tr>
+        <tr><td>Storage</td><td>Automatic browser</td><td>Manual (localStorage, memory)</td></tr>
+        <tr><td>CSRF risk</td><td>Yes (mitigate with SameSite)</td><td>No</td></tr>
+        <tr><td>XSS risk</td><td>Low (httponly flag)</td><td>High if stored in localStorage</td></tr>
+        <tr><td>Mobile/CLI</td><td>Hard</td><td>Easy</td></tr>
+    </table>
+    <div class="senior-tip"><strong>Senior take:</strong> For web apps: httpOnly, Secure, SameSite=Strict cookies with JWT. For mobile/SPA: in-memory bearer tokens.</div>
+
+    <h2 id="sec11">11. Caching (Redis, CDN, Invalidation)</h2>
+    <ul><li><strong>Redis</strong> – In-memory, for DB cache, sessions, rate limiting.</li><li><strong>CDN</strong> – Edge caching (CloudFlare, CloudFront) with <code>Cache-Control</code> headers.</li><li><strong>Invalidation strategies:</strong> TTL, write-through, write-behind, purge.</li></ul>
+    <div class="senior-tip"><strong>Senior take:</strong> Cache-Aside pattern: app → cache miss → DB → store in cache. TTL 60s is often fine for semi-dynamic data.</div>
+
+    <h2 id="sec12">12. Database Indexing</h2>
+    <ul><li><strong>Clustered index</strong> – data sorted on disk (primary key).</li><li><strong>Secondary index</strong> – B-tree pointing to rows.</li><li><strong>Composite index</strong> – order matters (leftmost prefix rule).</li></ul>
+    <div class="senior-tip"><strong>Senior take:</strong> Index WHERE, JOIN, ORDER BY columns. Use EXPLAIN to find seq scans. Covering index = no heap access.</div>
+
+    <h2 id="sec13">13. SQL vs NoSQL Trade-offs</h2>
+    <table>
+        <tr><th>Aspect</th><th>SQL (Postgres, MySQL)</th><th>NoSQL (MongoDB, Cassandra)</th></tr>
+        <tr><td>Schema</td><td>Fixed, rigid</td><td>Flexible, dynamic</td></tr>
+        <tr><td>ACID</td><td>Strong (most)</td><td>Limited (eventual often)</td></tr>
+        <tr><td>Scaling</td><td>Vertical initially, read replicas</td><td>Horizontal (sharding native)</td></tr>
+        <tr><td>Joins</td><td>Yes</td><td>No (denormalization)</td></tr>
+    </table>
+    <div class="senior-tip"><strong>Senior take:</strong> Start with PostgreSQL for 90% of use cases. Add NoSQL for specific scaling needs. Polyglot persistence is fine.</div>
+
+    <h2 id="sec14">14. ACID vs BASE</h2>
+    <table><tr><th>ACID</th><th>BASE</th></tr><tr><td>Atomicity, Consistency, Isolation, Durability</td><td>Basically Available, Soft state, Eventually consistent</td></tr><tr><td>Strong consistency</td><td>Eventual consistency</td></tr><tr><td>Banks, ledgers</td><td>Logs, social feeds</td></tr></table>
+
+    <h2 id="sec15">15. Normalization vs Denormalization</h2>
+    <table><tr><th>Normalization</th><th>Denormalization</th></tr><tr><td>Minimize redundancy, avoid anomalies</td><td>Add redundant data, avoid joins</td></tr><tr><td>Many tables, foreign keys</td><td>Fewer tables, duplicated columns</td></tr><tr><td>Slower reads (joins), faster writes</td><td>Faster reads, slower writes (updates)</td></tr></table>
+    <div class="senior-tip"><strong>Senior take:</strong> Normalize for OLTP, denormalize for OLAP or read-heavy queries. In NoSQL, denormalize by default.</div>
+
+    <h2 id="sec16">16. Connection Pooling</h2>
+    <p>Reusing DB connections instead of opening per request.</p>
+    <div class="senior-tip"><strong>Senior take:</strong> Set max connections = (DB max) / (app instances). Monitor for leaks. In serverless: external pooler (RDS Proxy, PgBouncer).</div>
+
+    <h2 id="sec17">17. N+1 Query Problem</h2>
+    <p><strong>Example:</strong> Get 10 users → 1 query. Then each user's orders → 10 queries = 11 total.</p>
+    <div class="senior-tip"><strong>Senior take:</strong> Eager loading (JOIN + fetch) or DataLoader. GraphQL resolvers are N+1 magnets → always use DataLoader.</div>
+
+    <h2 id="sec18">18. Pagination (Offset vs Cursor)</h2>
+    <table><tr><th>Method</th><th>How</th><th>Problems</th></tr><tr><td>Offset</td><td><code>LIMIT 10 OFFSET 100</code></td><td>Inefficient for large offset, inconsistent under changes</td></tr><tr><td>Cursor</td><td><code>WHERE id &gt; last_id</code></td><td>Requires monotonic field, cannot jump</td></tr></table>
+    <div class="senior-tip"><strong>Senior take:</strong> Use keyset (cursor) pagination for APIs/infinite scroll. Offset only for small static datasets.</div>
+
+    <h2 id="sec19">19. Load Balancing (L4 vs L7)</h2>
+    <table><tr><th>Layer</th><th>Based on</th><th>Features</th></tr><tr><td>L4 (Transport)</td><td>IP + port</td><td>Fast, simple, no content awareness</td></tr><tr><td>L7 (Application)</td><td>HTTP headers, URL, cookies</td><td>SSL termination, path routing, sticky sessions</td></tr></table>
+
+    <h2 id="sec20">20. Horizontal vs Vertical Scaling</h2>
+    <table><tr><th>Vertical (scale up)</th><th>Horizontal (scale out)</th></tr><tr><td>Add RAM/CPU to one machine</td><td>Add more machines</td></tr><tr><td>Limit: max specs, vendor lock</td><td>Near-infinite scalability</td></tr><tr><td>Downtime for upgrade</td><td>No downtime</td></tr></table>
+    <div class="senior-tip"><strong>Senior take:</strong> Vertical first, then horizontal when you hit limits. Most cloud apps horizontally scale from day one.</div>
+
+    <h2 id="sec21">21. CAP Theorem</h2>
+    <p>In a distributed system, you can have at most <strong>two</strong> of:</p>
+    <ul><li><strong>Consistency</strong> – all nodes see same data simultaneously.</li><li><strong>Availability</strong> – every request gets a non-error response.</li><li><strong>Partition tolerance</strong> – system works despite network partitions.</li></ul>
+    <div class="senior-tip"><strong>Senior take:</strong> Partitions are inevitable → choose CP (banking) or AP (social media). Strong consistency costs latency (Paxos/Raft).</div>
+
+    <h2 id="sec22">22. Event-Driven Architecture</h2>
+    <p>Producers emit events, consumers react asynchronously via event bus (Kafka, RabbitMQ). Patterns: Event Sourcing, CQRS.</p>
+    <div class="senior-tip"><strong>Senior take:</strong> Great for decoupling and scalability but adds complexity (idempotency, ordering). Start with request-response, migrate to events when needed.</div>
+
+    <h2 id="sec23">23. Message Queues (Kafka vs RabbitMQ)</h2>
+    <table><tr><th>Feature</th><th>RabbitMQ</th><th>Kafka</th></tr><tr><td>Pattern</td><td>Smart broker, dumb consumer</td><td>Dumb broker, smart consumer</td></tr><tr><td>Retention</td><td>Deleted after ack</td><td>Configurable (days/weeks)</td></tr><tr><td>Throughput</td><td>~10k msg/sec</td><td>1M+ msg/sec</td></tr><tr><td>Use case</td><td>RPC, tasks, low latency</td><td>Event streaming, logs, replay</td></tr></table>
+
+    <h2 id="sec24">24. Async vs Sync Processing</h2>
+    <table><tr><th>Sync</th><th>Async</th></tr><tr><td>Client blocks waiting</td><td>Immediate ack, later callback/poll</td></tr><tr><td>Simple, predictable</td><td>Better for long-running jobs</td></tr></table>
+    <div class="senior-tip"><strong>Senior take:</strong> Sync for low-latency (<100ms). Offload to message queue + workers for email, video processing, ML inference.</div>
+
+    <h2 id="sec25">25. WebSockets vs HTTP</h2>
+    <table><tr><th>Feature</th><th>HTTP/2</th><th>WebSockets</th></tr><tr><td>Direction</td><td>Request-response</td><td>Full-duplex continuous</td></tr><tr><td>Connection</td><td>Short-lived or multiplexed</td><td>Persistent</td></tr><tr><td>Use cases</td><td>Standard APIs</td><td>Chat, gaming, live updates</td></tr></table>
+    <div class="senior-tip"><strong>Senior take:</strong> HTTP/2 + SSE for one-way real-time. WebSockets for bidirectional + reconnection logic.</div>
+
+    <h2 id="sec26">26. API Versioning Strategies</h2>
+    <ul><li><strong>URL path:</strong> <code>/v1/users</code> – simple, cache-friendly. Recommended for public APIs.</li><li><strong>Custom header:</strong> <code>Accept: version=1</code> – clean URL but harder to test.</li><li><strong>Content negotiation:</strong> <code>Accept: application/vnd.myapi.v1+json</code> – RESTful, complex.</li></ul>
+    <div class="senior-tip"><strong>Senior take:</strong> Version in URL for public APIs. Never break backwards compat without deprecation + sunset header.</div>
+
+    <h2 id="sec27">27. Retries, Backoff & Circuit Breakers</h2>
+    <ul><li><strong>Exponential backoff + jitter:</strong> 100ms, 200ms, 400ms + randomness.</li><li><strong>Circuit breaker:</strong> After N failures → open → fail fast → half-open after timeout.</li></ul>
+    <div class="senior-tip"><strong>Senior take:</strong> Never retry on 4xx. Only retry idempotent operations. Circuit breakers prevent cascading failures.</div>
+
+    <!-- ============================================== -->
+    <!-- NEW: SECTIONS 28 - 40 FULLY EXPANDED           -->
+    <!-- ============================================== -->
+
+    <h2 id="sec28">28. Distributed Systems Basics</h2>
+    <p><strong>Definition:</strong> A system where components located on networked computers communicate and coordinate by passing messages.</p>
+    <h3>Core Challenges</h3>
+    <ul>
+        <li><strong>Partial failures</strong> – some nodes fail while others work</li>
+        <li><strong>Network delays & partitions</strong> – messages lost, reordered, delayed</li>
+        <li><strong>Clock skew</strong> – no guaranteed synchronized clocks across nodes</li>
+        <li><strong>Consensus</strong> – agreeing on a single value despite failures (Paxos, Raft)</li>
+    </ul>
+    <h3>Common Patterns</h3>
+    <ul>
+        <li><strong>Leader election</strong> – one node coordinates, others stand by (ZooKeeper, etcd)</li>
+        <li><strong>Replication</strong> – synchronous (strong consistency) vs asynchronous (higher availability)</li>
+        <li><strong>Sharding/partitioning</strong> – split data across nodes for scalability</li>
+        <li><strong>Health checking</strong> – heartbeats, lease mechanisms</li>
+    </ul>
+    <h3>The 8 Fallacies of Distributed Computing</h3>
+    <ol>
+        <li>The network is reliable</li>
+        <li>Latency is zero</li>
+        <li>Bandwidth is infinite</li>
+        <li>The network is secure</li>
+        <li>Topology doesn't change</li>
+        <li>There is one administrator</li>
+        <li>Transport cost is zero</li>
+        <li>The network is homogeneous</li>
+    </ol>
+    <div class="senior-tip"><strong>Senior take:</strong> Design for failure – every remote call can fail. Use timeouts, retries with backoff, circuit breakers, and idempotency. Prefer asynchronous communication where possible. Avoid distributed transactions; use sagas or event-driven patterns instead.</div>
+
+    <h2 id="sec29">29. Consistency Models (Strong vs Eventual)</h2>
+    <p>Consistency determines what reads see after writes in a distributed system.</p>
+    <table>
+        <tr><th>Model</th><th>Description</th><th>Example</th><th>Trade-off</th></tr>
+        <tr><td><strong>Strong consistency</strong></td><td>After a write completes, all subsequent reads see that write</td><td>Bank balance, inventory stock</td><td>Higher latency, reduced availability during partitions</td></tr>
+        <tr><td><strong>Eventual consistency</strong></td><td>Reads may see stale data, but converge over time</td><td>Social feed likes, comment counts, DNS</td><td>Low latency, high availability</td></tr>
+        <tr><td><strong>Causal consistency</strong></td><td>Related operations (cause-effect) seen in order; unrelated can be concurrent</td><td>Comment threads, chat systems</td><td>Balance between strong and eventual</td></tr>
+        <tr><td><strong>Monotonic reads</strong></td><td>If a client reads a value, later reads won't see older values (no "time travel")</td><td>User profile updates</td><td>Prevents weird reversions</td></tr>
+    </table>
+    <div class="senior-tip"><strong>Senior take:</strong> Choose strong consistency only when data correctness is critical and you can accept the latency/availability trade-off. For 90% of use cases, eventual consistency is fine. Use "read-after-write" consistency for user-facing content (user sees their own update immediately). Implement monotonic reads to avoid confusing behavior.</div>
+
+    <h2 id="sec30">30. Database Transactions</h2>
+    <p>A transaction groups multiple operations into a single atomic unit – all succeed or none apply.</p>
+    <h3>ACID Properties</h3>
+    <ul>
+        <li><strong>Atomicity:</strong> All or nothing</li>
+        <li><strong>Consistency:</strong> Valid state before → valid state after</li>
+        <li><strong>Isolation:</strong> Concurrent transactions don't interfere</li>
+        <li><strong>Durability:</strong> Committed writes survive crashes</li>
+    </ul>
+    <h3>Isolation Levels (lowest to highest)</h3>
+    <table>
+        <tr><th>Level</th><th>Prevents dirty reads?</th><th>Prevents non-repeatable reads?</th><th>Prevents phantom reads?</th></tr>
+        <tr><td>Read Uncommitted</td><td>❌ No</td><td>❌ No</td><td>❌ No</td></tr>
+        <tr><td>Read Committed (Postgres default)</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr>
+        <tr><td>Repeatable Read (MySQL default)</td><td>✅ Yes</td><td>✅ Yes</td><td>❌ No</td></tr>
+        <tr><td>Serializable</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes (full isolation)</td></tr>
+    </table>
+    <h3>Distributed Transactions</h3>
+    <ul>
+        <li><strong>2PC (Two-Phase Commit):</strong> Prepare + Commit phases. Works but slow, coordinator is single point of failure.</li>
+        <li><strong>SAGA pattern:</strong> Break into local transactions with compensating actions. No locks, eventual consistency.</li>
+        <li><strong>Outbox pattern:</strong> Write to local outbox table + publish via poller → ensures at-least-once delivery.</li>
+    </ul>
+    <div class="senior-tip"><strong>Senior take:</strong> Keep transactions short – never do network calls inside a transaction (they hold locks). Use <code>READ COMMITTED</code> as default. For distributed sagas: choreography (less coupling) vs orchestration (easier to manage). Avoid distributed transactions when possible; redesign for idempotent operations.</div>
+
+    <h2 id="sec31">31. Sharding & Partitioning</h2>
+    <p>Horizontal partitioning – splitting a large dataset across multiple database instances.</p>
+    <h3>Sharding Strategies</h3>
+    <ul>
+        <li><strong>Range-based:</strong> Shard by key ranges (e.g., user_id 1-10000 → shard 1). Simple but can create hot spots.</li>
+        <li><strong>Hash-based:</strong> <code>hash(shard_key) % N</code> → even distribution. Hard to add/remove shards.</li>
+        <li><strong>Directory-based:</strong> Lookup service maps keys to shards. Flexible but adds lookup hop.</li>
+        <li><strong>Consistent hashing:</strong> Ring-based, minimal reshuffling when adding/removing nodes.</li>
+    </ul>
+    <h3>Challenges</h3>
+    <ul>
+        <li><strong>Cross-shard queries</strong> – joins, aggregates, transactions across shards are complex/inefficient.</li>
+        <li><strong>Resharding</strong> – adding nodes requires data redistribution. Use consistent hashing to minimize.</li>
+        <li><strong>Hot partitions</strong> – popular keys (celebrities, trending topics) overload single shard. Use shard splitting or read replicas.</li>
+    </ul>
+    <div class="senior-tip"><strong>Senior take:</strong> Shard only when single node can't handle writes or data size (>1TB for Postgres, >10GB for MySQL). Choose shard key carefully – stay away from monotonically increasing keys (time, auto-increment IDs) to avoid hot last shard. Never say "we'll reshard later" without a plan; design for it upfront.</div>
+
+    <h2 id="sec32">32. Cold Start Problem</h2>
+    <p><strong>Definition:</strong> After inactivity, serverless function (AWS Lambda, Cloud Functions) or container takes 100ms–several seconds to initialize – causing latency spikes and timeouts.</p>
+    <h3>What causes cold starts?</h3>
+    <ul>
+        <li>Loading runtime (Node.js, Python, Java JVM)</li>
+        <li>Loading dependencies (npm, pip packages)</li>
+        <li>Initializing database connections, SDKs</li>
+        <li>Code download + decompression</li>
+    </ul>
+    <h3>Mitigation Strategies</h3>
+    <table>
+        <tr><th>Strategy</th><th>How</th><th>Pros/Cons</th></tr>
+        <tr><td>Provisioned concurrency</td><td>Keep N instances always warm (AWS feature)</td><td>Works great, costs money even when idle</td>
+        <tr><td>Keep-warm pings (scheduled cron)</td><td>Trigger function every 5-10 minutes</td><td>Adds cost, not 100% guaranteed</td>
+        <tr><td>Optimize startup time</td><td>Minimal dependencies, lazy loading, smaller runtimes (Node.js faster than Java)</td><td>Helps but doesn't eliminate</td>
+        <tr><td>SnapStart (Java on AWS)</td><td>Restore from memory snapshot</td><td>Java-specific, reduces cold start to near zero</td>
+    </table>
+    <h3>Cold start by runtime (approximate)</h3>
+    <ul>
+        <li>Node.js: 50–200ms</li>
+        <li>Python: 100–300ms</li>
+        <li>Go: 50–150ms</li>
+        <li>.NET Core: 100–300ms</li>
+        <li>Java (JVM): 400ms–several seconds</li>
+    </ul>
+    <div class="senior-tip"><strong>Senior take:</strong> For latency-sensitive APIs (<100ms requirement), avoid serverless or use provisioned concurrency. Use keep-warm tricks judiciously – can double your cost. For Java workloads on AWS Lambda, enable SnapStart. Understand your traffic pattern: cold starts only affect low-traffic or bursty workloads.</div>
+
+    <h2 id="sec33">33. Observability (Logs, Metrics, Tracing)</h2>
+    <p>Observability is understanding internal system state from external outputs – more than just monitoring.</p>
+    <h3>The Three Pillars</h3>
+    <table>
+        <tr><th>Pillar</th><th>What it answers</th><th>Examples</th><th>Tools</th></tr>
+        <tr><td><strong>Logs</strong></td><td>What happened at this event?</td><td>Error stack, user ID, request details</td><td>ELK (Elasticsearch/Logstash/Kibana), Loki, Splunk, CloudWatch Logs</td>
+        <tr><td><strong>Metrics</strong></td><td>How many? How long? How often?</td><td>Request rate, latency P99, error rate, CPU usage</td><td>Prometheus, Datadog, Grafana, CloudWatch Metrics</td>
+        <tr><td><strong>Distributed Tracing</strong></td><td>What path did this request take across services?</td><td>End-to-end latency breakdown, service dependencies</td><td>Jaeger, Zipkin, AWS X-Ray, Honeycomb</td>
+    </table>
+    <h3>RED Method (for microservices)</h3>
+    <ul>
+        <li><strong>Rate</strong> – requests per second</li>
+        <li><strong>Errors</strong> – percentage of failed requests</li>
+        <li><strong>Duration</strong> – latency distribution (P50, P95, P99)</li>
+    </ul>
+    <h3>USE Method (for infrastructure)</h3>
+    <ul>
+        <li><strong>Utilization</strong> – % busy (CPU, memory, disk)</li>
+        <li><strong>Saturation</strong> – queue length, wait time</li>
+        <li><strong>Errors</strong> – error count</li>
+    </ul>
+    <div class="senior-tip"><strong>Senior take:</strong> You need all three pillars, not just logs. Correlate them with a common <code>trace-id</code> or <code>request-id</code> propagated across services. Log in structured format (JSON). Don't log sensitive data (PII, passwords). Set cardinality limits on metrics. Tracing is expensive – sample (e.g., 1% of requests) for high-throughput services.</div>
+
+    <h2 id="sec34">34. Monitoring vs Alerting</h2>
+    <table>
+        <tr><th>Aspect</th><th>Monitoring</th><th>Alerting</th></tr>
+        <tr><td><strong>Purpose</strong></td><td>Observe system health, trends, capacity planning</td><td>Notify humans when something requires action</td>
+        <tr><td><strong>Who looks</strong></td><td>Engineers proactively, dashboards</td><td>Push notification (PagerDuty, Slack, email)</td>
+        <tr><td><strong>Response</strong></td><td>Passive – you inspect when curious or on-call</td><td>Active – interrupts humans</td>
+        <tr><td><strong>Example</strong></td><td>Dashboard showing P99 latency increased 10% this week</td><td>Alert: Error rate >5% for 2 minutes → page on-call engineer</td>
+    </table>
+    <h3>Alerting Best Practices</h3>
+    <ul>
+        <li><strong>Alert on symptoms, not causes</strong> – "high error rate" not "CPU spiked" (CPU spike might be harmless).</li>
+        <li><strong>Use severity levels</strong> – P0/P1: page immediately; P2/P3: ticket in business hours.</li>
+        <li><strong>Set SLOs and alert on error budget burn rate</strong> – notify when you're consuming budget too fast.</li>
+        <li><strong>Avoid alert fatigue</strong> – if an alert fires but no one acts, it's noise. Fix or remove.</li>
+        <li><strong>Add runbooks</strong> – every alert should link to a page explaining what to do.</li>
+    </ul>
+    <div class="senior-tip"><strong>Senior take:</strong> Don't alert on things you can't fix (e.g., "disk 80% full" without auto-scaling). Implement <strong>anti-fatigue</strong>: alerts that trigger too often should be silenced until root cause fixed. Use <code>for</code> clause (e.g., "error rate high for 2 minutes") to avoid flapping. On-call quality of life depends on good alerting hygiene.</div>
+
+    <h2 id="sec35">35. Docker Basics</h2>
+    <p><strong>Container:</strong> Lightweight, portable execution environment sharing the host OS kernel.</p>
+    <h3>Key Concepts</h3>
+    <ul>
+        <li><strong>Image</strong> – immutable snapshot (layers + metadata)</li>
+        <li><strong>Container</strong> – running instance of an image</li>
+        <li><strong>Dockerfile</strong> – recipe to build images</li>
+        <li><strong>Registry</strong> – store images (Docker Hub, ECR, GCR)</li>
+    </ul>
+    <h3>Example Dockerfile (Node.js)</h3>
+    <pre>FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+EXPOSE 3000
+CMD ["node", "server.js"]</pre>
+    <h3>Best Practices</h3>
+    <ul>
+        <li><strong>Small base images</strong> – alpine or distroless (vs full Ubuntu)</li>
+        <li><strong>Multi-stage builds</strong> – build in one stage, copy only artifacts to final</li>
+        <li><strong>Single process per container</strong> – don't run systemd or multiple apps</li>
+        <li><strong>Don't run as root</strong> – <code>USER node</code> (non-root user)</li>
+        <li><strong>Leverage layer caching</strong> – copy dependency files first, source code last</li>
+        <li><strong>Use <code>.dockerignore</code></strong> – exclude node_modules, .git, secrets</li>
+        <li><strong>Tag images meaningfully</strong> – not just <code>latest</code>, use git commit SHA</li>
+    </ul>
+    <div class="senior-tip"><strong>Senior take:</strong> Docker is not a security boundary – root inside container often has host privileges unless limited (<code>--cap-drop</code>, read-only rootfs, seccomp profiles). For production, scan images for vulnerabilities (Trivy, Clair). Prefer distroless images (no shell, no package manager) to reduce attack surface.</div>
+
+    <h2 id="sec36">36. CI/CD Pipelines</h2>
+    <p><strong>CI (Continuous Integration):</strong> Automatically build and test code on every push.<br>
+    <strong>CD (Continuous Delivery/Deployment):</strong> Automatically deploy to environments (staging/prod).</p>
+    <h3>Typical Pipeline Stages</h3>
+    <pre>Source Control → Build → Unit Tests → Static Analysis → Package → Deploy to Staging → Integration Tests → Deploy to Production → Smoke Tests</pre>
+    <h3>Tools</h3>
+    <ul>
+        <li><strong>GitHub Actions</strong>, <strong>GitLab CI</strong>, <strong>CircleCI</strong> – modern, cloud-native</li>
+        <li><strong>Jenkins</strong> – flexible but older, more maintenance</li>
+        <li><strong>ArgoCD</strong> – GitOps for Kubernetes</li>
+    </ul>
+    <h3>Best Practices</h3>
+    <ul>
+        <li><strong>Fast pipelines</strong> – aim for <10 minutes total. Parallelize test suites.</li>
+        <li><strong>Cache dependencies</strong> – npm cache, pip cache, Docker layer caching</li>
+        <li><strong>Build once, deploy many</strong> – promote immutable artifacts (not rebuild per env)</li>
+        <li><strong>Fail fast</strong> – run quick checks (lint, type check) before expensive tests</li>
+        <li><strong>Secret management</strong> – never hardcode secrets; use CI secrets or vault integration</li>
+        <li><strong>Deployment strategies</strong> – rolling, blue-green, canary, feature flags</li>
+        <li><strong>Rollback automation</strong> – one-click rollback to previous artifact</li>
+    </ul>
+    <div class="senior-tip"><strong>Senior take:</strong> A CI/CD pipeline that flakily fails destroys developer productivity. Flaky tests are tech debt – prioritize fixing them. Use trunk-based development (short-lived branches). For production deployments, implement <strong>canary releases</strong> (2% → 10% → 100%) with automated rollback on metric anomaly. Never deploy on Fridays unless you enforce read-only Thursday.</div>
+
+    <h2 id="sec37">37. Graceful Shutdown</h2>
+    <p>When a process receives <code>SIGTERM</code> (termination signal), it should shut down without dropping in-flight requests or corrupting state.</p>
+    <h3>Graceful Shutdown Sequence</h3>
+    <ol>
+        <li>Stop accepting new connections/requests (e.g., mark server as unhealthy in load balancer).</li>
+        <li>Wait for in-flight requests to complete (with a timeout).</li>
+        <li>Close database connection pools, message channels, file handles.</li>
+        <li>Flush logs, metrics buffers.</li>
+        <li>Exit with code 0.</li>
+    </ol>
+    <h3>Kubernetes Context</h3>
+    <ul>
+        <li>K8s sends <code>SIGTERM</code> to pod.</li>
+        <li><code>terminationGracePeriodSeconds</code> (default 30s) – after this, <code>SIGKILL</code> forcibly terminates.</li>
+        <li><strong>Readiness probe</strong> – removes pod from service endpoints BEFORE shutdown.</li>
+        <li><strong>PreStop hook</strong> – custom commands before SIGTERM (e.g., drain connections).</li>
+    </ul>
+    <h3>Example (Node.js + Express)</h3>
+    <pre>const server = app.listen(3000);
+
+process.on('SIGTERM', () => {
+  console.log('SIGTERM received, closing...');
+  server.close(() => {
+    console.log('All connections closed');
+    process.exit(0);
+  });
+  
+  setTimeout(() => {
+    console.error('Could not close in time, forcing exit');
+    process.exit(1);
+  }, 25000);
+});</pre>
+    <div class="senior-tip"><strong>Senior take:</strong> Never ignore <code>SIGTERM</code> – your app will be killed abruptly after the grace period. Implement separate health (<code>/health</code>) and readiness (<code>/ready</code>) endpoints. Readiness should reflect ability to accept traffic (e.g., connection pool not empty). Test graceful shutdown in staging – it's often the cause of "disappearing" requests during rolling updates.</div>
+
+    <h2 id="sec38">38. Timeouts & Retries</h2>
+    <p>Timeouts and retries are the <strong>most important failure-handling mechanisms</strong> in distributed systems.</p>
+    <h3>Types of Timeouts</h3>
+    <ul>
+        <li><strong>Connect timeout</strong> – time to establish TCP connection</li>
+        <li><strong>Read timeout</strong> – wait for response after sending request</li>
+        <li><strong>Write timeout</strong> – time to send request data</li>
+        <li><strong>Idle timeout</strong> – keep connection alive time</li>
+    </ul>
+    <h3>Recommended Defaults</h3>
+    <ul>
+        <li>Internal service calls: 250–500ms read timeout</li>
+        <li>External API calls: 1–5 seconds</li>
+        <li>Database queries: depends on P99 latency + fudge (e.g., 2× P99)</li>
+        <li>Full end-to-end request: cumulative deadlines</li>
+    </ul>
+    <h3>Retry Best Practices</h3>
+    <ul>
+        <li><strong>Exponential backoff + jitter</strong> – 100ms, 200ms, 400ms + random(0, 100ms)</li>
+        <li><strong>Max retries</strong> – 3 attempts usually enough</li>
+        <li><strong>Retry on transient errors only</strong> – network errors, 5xx, timeouts. Never 4xx (client errors).</li>
+        <li><strong>Only retry idempotent operations</strong> – or risk double-processing.</li>
+        <li><strong>Retry budget</strong> – limit total retry attempts across call chain.</li>
+    </ul>
+    <h3>Deadline Propagation</h3>
+    <p>Use absolute deadlines, not relative timeouts – propagate remaining time downstream.</p>
+    <pre>deadline = now() + 1000ms
+call_serviceA(timeout=200ms)
+remaining = deadline - now()
+call_serviceB(timeout=remaining)</pre>
+    <div class="senior-tip"><strong>Senior take:</strong> Lack of timeout is a bug waiting to happen – your app will hang forever. Use <strong>deadlines</strong> (absolute time) rather than per-hop timeouts to avoid cumulative delays. The "retry storm" is a real failure mode: if many clients retry simultaneously, they can DDoS a recovering service. Add jitter and use circuit breakers.</div>
+
+    <h2 id="sec39">39. Security Basics (XSS, CSRF, SQL Injection)</h2>
+    <table>
+        <tr><th>Attack</th><th>Description</th><th>Impact</th><th>Mitigation</th></tr>
+        <tr><td><strong>XSS (Cross-Site Scripting)</strong></td><td>Inject malicious scripts into web pages viewed by other users</td><td>Session hijacking, defacement, data theft</td><td>Escape output (automatic in modern frameworks), Content-Security-Policy, httpOnly cookies, sanitize input</td>
+        <tr><td><strong>CSRF (Cross-Site Request Forgery)</strong></td><td>Trick authenticated user into submitting unwanted requests</td><td>State changes (transfer money, change password)</td><td>Anti-CSRF tokens, SameSite=Strict/Lax cookies, double-submit cookies, Referer/Origin header validation</td>
+        <tr><td><strong>SQL Injection</strong></td><td>Insert malicious SQL into queries</td><td>Data exfiltration, deletion, authentication bypass, RCE in extreme cases</td><td><strong>Parameterized queries / prepared statements</strong> (never string concatenation), ORMs, input validation, least privilege DB user</td>
+        <tr><td><strong>MITM (Man-in-the-Middle)</strong></td><td>Intercept network traffic</td><td>Read/modify requests/responses</td><td>Mutual TLS, HSTS, certificate pinning (mobile), always use HTTPS</td>
+        <tr><td><strong>Brute Force / Credential Stuffing</strong></td><td>Many login attempts with common passwords or leaked credentials</td><td>Account takeover</td><td>Rate limiting, CAPTCHA, MFA, password breach detection (haveibeenpwned), account lockout (with care)</td>
+    </table>
+    <h3>Additional Hardening</h3>
+    <ul>
+        <li><strong>Hash passwords</strong> – bcrypt, Argon2id (not MD5, SHA1, or plaintext). Work factor >= 10.</li>
+        <li><strong>Validate all inputs</strong> – whitelist allowed characters, not blacklist known bad.</li>
+        <li><strong>Use well-known crypto libraries</strong> – never roll your own encryption or random number generator.</li>
+        <li><strong>Keep dependencies updated</strong> – use Dependabot/Snyk, scan for known CVEs.</li>
+        <li><strong>Principle of least privilege</strong> – DB user only needs SELECT? Don't give DELETE.</li>
+        <li><strong>Audit logs</strong> – track auth failures, privilege escalations, data exports.</li>
+    </ul>
+    <div class="senior-tip"><strong>Senior take:</strong> The OWASP Top 10 is your security baseline. Input validation alone is not enough – output encoding (XSS) and parameterized queries (SQLi) are the only reliable defenses. Use security headers (CSP, HSTS, X-Frame-Options). For internal APIs, consider mTLS for service-to-service auth. Assume any user input is malicious, including headers, cookies, and even JSON fields.</div>
+
+    <h2 id="sec40">40. API Gateway Role</h2>
+    <p><strong>Definition:</strong> A reverse proxy that sits between clients and backend services, providing cross-cutting concerns.</p>
+    <h3>Core Responsibilities</h3>
+    <ul>
+        <li><strong>Request routing</strong> – map URL paths or headers to specific microservices</li>
+        <li><strong>Authentication & Authorization</strong> – validate JWT, API keys, OAuth tokens before forwarding</li>
+        <li><strong>Rate limiting & throttling</strong> – per client, per endpoint, global limits</li>
+        <li><strong>Caching</strong> – cache responses (Redis or CDN integration) for GET requests</li>
+        <li><strong>Request/Response transformation</strong> – add/remove headers, modify body, aggregate responses</li>
+        <li><strong>Observability</strong> – inject correlation IDs, collect metrics, log requests</li>
+        <li><strong>Circuit breaking & retry</strong> – protect backend from failing services</li>
+        <li><strong>Canary & blue-green deployments</strong> – route % of traffic to new version</li>
+        <li><strong>SSL termination</strong> – offload TLS from backend services</li>
+    </ul>
+    <h3>Popular API Gateway Implementations</h3>
+    <table>
+        <tr><th>Tool</th><th>Type</th><th>Best for</th></tr>
+        <tr><td>NGINX / OpenResty</td><td>High-performance proxy + Lua scripting</td><td>Simple routing, high throughput, low latency</td>
+        <tr><td>Envoy (with Contour/Ambassador)</td><td>Modern, cloud-native, service mesh integration</td><td>Kubernetes environments, extensive observability</td>
+        <tr><td>Kong</td><td>Plugin-based (Lua, Go), built on NGINX</td><td>Enterprise auth, rate limiting, plugins ecosystem</td>
+        <tr><td>AWS API Gateway / Azure / Google Cloud APIG</td><td>Managed, serverless</td><td>Cloud-native serverless workloads (Lambda)</td>
+        <tr><td>Traefik</td><td>Dynamic config, service discovery integration</td><td>Docker/Kubernetes, easy routing</td>
+    </table>
+    <h3>What NOT to put in API Gateway</h3>
+    <ul>
+        <li><strong>Business logic</strong> – gateways become a monolith / bottleneck</li>
+        <li><strong>Data aggregation that requires joins</strong> – let BFF (Backend-for-Frontend) or client do it</li>
+        <li><strong>Complex transformations</strong> – offload to dedicated transformation service</li>
+    </ul>
+    <div class="senior-tip"><strong>Senior take:</strong> API Gateway is your system's front door. It should be <strong>stateless and scalable</strong>. Offload cross-cutting concerns (auth, logging, rate limiting) to keep services focused. However, the API Gateway can become a bottleneck and single point of failure – deploy multiple replicas. For internal microservice → microservice calls, consider a service mesh (Istio, Linkerd) instead of going through the external API Gateway to reduce latency.</div>
+
+    <hr>
+    <footer>
+        ✅ Complete Senior Backend Engineer Reference Guide — 40 topics covering HTTP, databases, distributed systems, security, and real-world production patterns.<br>
+        Use for system design interviews, code reviews, and daily engineering decisions.
+    </footer>
+</div>
+</body>
+</html>
